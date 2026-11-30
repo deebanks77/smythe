@@ -1,69 +1,181 @@
 import Image from "next/image";
 
+const products = [
+  ["Cashmere Cowl", "₦311,600", "/images/product-1.jpg"],
+  ["Leather Tassel Belt", "₦311,600", "/images/product-2.jpg"],
+  ["Wool Tailored Coat", "₦628,300", "/images/product-3.jpg"],
+  ["Checked Flannel Jacket", "₦511,000", "/images/product-4.jpg"],
+  ["Signature Silk Blouse", "₦248,000", "/images/product-5.jpg"],
+  ["Evening Column Dress", "₦489,500", "/images/product-6.jpg"],
+];
+
+function SearchIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5" />
+    </svg>
+  );
+}
+
+function PersonIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="7" r="4" />
+      <path d="M4.5 21c.8-5 3.3-7.5 7.5-7.5s6.7 2.5 7.5 7.5" />
+    </svg>
+  );
+}
+
+function BagIcon() {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M5 8h14l-1.2 12H6.2L5 8Z" />
+      <path d="M9 9V6a3 3 0 0 1 6 0v3" />
+      <circle cx="17.5" cy="20" r="2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main>
+      <header className="header">
+        <a className="brand" href="#" aria-label="Smythe home">
+          SMYTHE
+        </a>
+        <nav className="nav" aria-label="Primary navigation">
+          <a href="#">NEW ARRIVALS</a>
+          <a href="#products">SHOP</a>
+          <a href="#discover">SMYTHeHOUSE</a>
+          <a href="#discover">DISCOVER</a>
+        </nav>
+        <div className="tools">
+          <form className="search" role="search">
+            <SearchIcon />
+            <input aria-label="Search" placeholder="SEARCH" />
+          </form>
+          <button aria-label="Account">
+            <PersonIcon />
+          </button>
+          <button className="bag" aria-label="Shopping bag">
+            <BagIcon />
+            <b>0</b>
+          </button>
+        </div>
+      </header>
+
+      <section className="edition">
+        <div className="editionTabs">
+          <b>Fall 2026</b>
+          <a href="#products">Pre Fall 2026</a>
+        </div>
+        <div className="productRail">
+          {products.map(([name, price, image]) => (
+            <article className="productCard" key={name}>
+              <a href="#">
+                <img src={image} alt={name} />
+              </a>
+              <h2>{name}</h2>
+              <p>{price}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="holiday" id="discover">
+        <img
+          src="/images/hero.jpg"
+          alt="Smythe Holiday 2026 campaign"
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+        <div className="holidayCopy">
+          <h1>Holiday 2026</h1>
+          <div>
+            <a href="#products">Shop Now</a>
+            <a href="#discover">Explore the Lookbook</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="storyTiles">
+        <a href="#">
+          <img src="/images/stores.jpg" alt="Our stores" />
+          <strong>OUR STORES</strong>
+        </a>
+        <a href="#">
+          <img src="/images/collab.jpg" alt="Smythe collaborations" />
+          <strong>COLLABORATIONS</strong>
+        </a>
+      </section>
+
+      <section className="gallery" id="products">
+        <button className="galleryArrow left" aria-label="Previous">
+          ‹
+        </button>
+        <div className="galleryTrack">
+          {[
+            "/images/product-2.jpg",
+            "/images/product-5.jpg",
+            "/images/collab.jpg",
+            "/images/product-3.jpg",
+            "/images/product-4.jpg",
+          ].map((image, index) => (
+            <img
+              src={image}
+              alt={`Smythe editorial ${index + 1}`}
+              key={image}
+            />
+          ))}
+        </div>
+        <button className="galleryArrow right" aria-label="Next">
+          ›
+        </button>
+      </section>
+
+      <nav className="shopLinks" aria-label="Shopping links">
+        {[
+          "Shop Blazers",
+          "The Art of Suiting",
+          "Featured Collections",
+          "Everyday Wardrobe",
+          "More Ways to Shop",
+        ].map((item) => (
+          <a href="#products" key={item}>
+            {item} <span>⌄</span>
+          </a>
+        ))}
+      </nav>
+
+      <footer>
+        <div className="footerBrand">
+          <div className="brand footerLogo">SMYTHE</div>
+          <p>
+            Perfecting the women&apos;s blazer since 2004. SMYTHE has grown into
+            a multi-faceted fashion brand with a six sense for contemporary style.
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div className="footerLinks">
+          <h3>Company</h3>
+          <a href="#">Our Story</a>
+          <a href="#">Where to Buy SMYTHE</a>
+          <a href="#">FAQ</a>
+          <a href="#">Contact Us</a>
+          <a href="#">Shipping</a>
+          <a href="#">Returns</a>
+          <a href="#">Careers</a>
+          <a href="#">Privacy Policy</a>
         </div>
-      </main>
-    </div>
+        <form className="newsletter">
+          <h3>Newsletter</h3>
+          <label>
+            <input
+              aria-label="Email address"
+              placeholder="Your email"
+            />
+            <button>SUBSCRIBE</button>
+          </label>
+        </form>
+      </footer>
+    </main>
   );
 }
